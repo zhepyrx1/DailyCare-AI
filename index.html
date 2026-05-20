@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DailyCare AI | NutriLens & DailyMood</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="logo" href="#top" aria-label="DailyCare AI">DailyCare AI</a>
+
+    <div class="nav-menu" aria-label="Menu utama">
+      <a href="#scan-food">Scan Food</a>
+      <a href="#bmi">BMI</a>
+      <a href="#hydration">Hydration</a>
+      <a href="#fasting">Fasting</a>
+      <a href="#calmlens">DailyMood</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-btn ai-mode-btn" type="button">DailyCare Mode</button>
+      <button class="nav-btn" id="darkModeBtn" type="button" aria-pressed="false">Dark Mode</button>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero" id="calmlens">
+      <div class="hero-copy">
+        <p class="eyebrow">DailyCare AI</p>
+        <h1>DailyMood AI</h1>
+        <h2>Asisten Mood & Kesehatan Harian</h2>
+        <p class="hero-description">
+          Ceritakan perasaanmu hari ini, lalu CalmLens AI akan membantu membaca mood,
+          memahami kondisi emosionalmu, dan memberikan saran sehat yang ringan,
+          realistis, serta mudah dilakukan.
+        </p>
+
+        <div class="badge-row" aria-label="Fitur CalmLens AI">
+          <a class="badge badge-green" href="#calmlens">Mood Reader</a>
+          <a class="badge badge-yellow" href="#hydration">Health Guide</a>
+          <a class="badge badge-blue" href="#scan-food">AI Personal Coach</a>
+          <a class="badge badge-purple" href="#progress">Daily Wellness</a>
+        </div>
+      </div>
+
+      <aside class="focus-card card" aria-label="Fokus hari ini">
+        <span class="focus-icon">🌤️</span>
+        <p>Today's Focus</p>
+        <strong>Balance your mind, food, water, and movement.</strong>
+      </aside>
+    </section>
+
+    <section class="profile-panel card" id="strategy">
+      <div class="section-heading">
+        <p class="eyebrow">Strategi Sehat AI</p>
+        <h2>Profil & Diet Adaptif</h2>
+      </div>
+      <div class="form-grid profile-grid">
+        <label>
+          Tujuan
+          <select id="goalInput">
+            <option value="menjaga berat badan">Menjaga berat badan</option>
+            <option value="menurunkan berat badan">Menurunkan berat badan</option>
+            <option value="bulking">Bulking</option>
+          </select>
+        </label>
+        <label>
+          Jenis diet
+          <select id="dietInput">
+            <option value="seimbang">Seimbang</option>
+            <option value="vegan">Vegan</option>
+            <option value="keto">Keto</option>
+            <option value="tinggi protein">Tinggi protein</option>
+          </select>
+        </label>
+        <label>
+          Alergi
+          <input type="text" id="allergyInput" placeholder="Contoh: kacang, susu, seafood">
+        </label>
+        <label>
+          Catatan tubuh
+          <input type="text" id="profileNoteInput" placeholder="Contoh: mudah lapar malam hari">
+        </label>
+      </div>
+      <button class="tool-btn" type="button" id="saveProfileBtn">Simpan Profil</button>
+    </section>
+
+    <section class="dashboard-grid" aria-label="Dashboard DailyCare AI">
+      <article class="mini-card card scan-card" id="scan-food">
+        <span>🥗</span>
+        <h3>Pindai & Unggah Makanan Cerdas</h3>
+        <p>Gunakan kamera atau unggah foto makanan, lalu AI membaca kalori, bahan, alergi, olahraga, dan alternatif sehat.</p>
+
+        <div class="camera-box">
+          <video id="cameraPreview" autoplay playsinline muted></video>
+          <img id="capturedFoodImage" alt="Hasil foto makanan" hidden>
+          <canvas id="foodCanvas" hidden></canvas>
+          <p id="cameraStatus">Kamera belum aktif.</p>
+        </div>
+
+        <label class="upload-drop">
+          Unggah Foto Makanan
+          <input type="file" id="foodUploadInput" accept="image/*">
+        </label>
+
+        <div class="camera-actions">
+          <button type="button" id="startCameraBtn">Buka Kamera</button>
+          <button type="button" id="captureFoodBtn" disabled>Ambil Foto</button>
+          <button type="button" id="analyzeFoodBtn">Analisis AI Food</button>
+          <button type="button" id="stopCameraBtn" disabled>Hentikan</button>
+        </div>
+      </article>
+      <article class="mini-card card tool-card" id="bmi">
+        <span>📏</span>
+        <h3>Kalkulator BMI & AI Diet Coach</h3>
+        <p>Hitung BMI dan minta AI membuat rencana makan, camilan, olahraga, dan kebiasaan sehat.</p>
+
+        <div class="form-grid">
+          <label>
+            Berat (kg)
+            <input type="number" id="weightInput" min="1" step="0.1" placeholder="Contoh: 62">
+          </label>
+          <label>
+            Tinggi (cm)
+            <input type="number" id="heightInput" min="1" step="0.1" placeholder="Contoh: 168">
+          </label>
+          <label>
+            Usia
+            <input type="number" id="ageInput" min="1" step="1" placeholder="Contoh: 20">
+          </label>
+          <label>
+            Aktivitas
+            <select id="activityInput">
+              <option value="ringan">Ringan</option>
+              <option value="sedang">Sedang</option>
+              <option value="aktif">Aktif</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="tool-output" id="bmiOutput">BMI dan rencana sehat akan muncul setelah dianalisis.</div>
+        <button class="tool-btn" type="button" id="analyzeBmiBtn">Analisis BMI AI</button>
+      </article>
+      <article class="mini-card card tool-card" id="hydration">
+        <span>💧</span>
+        <h3>Hidrasi Brutal</h3>
+        <p>Catat air harian dengan tombol cepat dan lihat bejana air terisi sesuai progres.</p>
+
+        <div class="form-grid">
+          <label>
+            Berat (kg)
+            <input type="number" id="hydrationWeightInput" min="1" step="0.1" placeholder="Contoh: 62">
+          </label>
+          <label>
+            Air hari ini (ml)
+            <input type="number" id="waterInput" min="0" step="50" placeholder="Contoh: 1200">
+          </label>
+          <label>
+            Olahraga (menit)
+            <input type="number" id="exerciseInput" min="0" step="5" placeholder="Contoh: 30">
+          </label>
+          <label>
+            Cuaca
+            <select id="weatherInput">
+              <option value="normal">Normal</option>
+              <option value="panas">Panas</option>
+              <option value="dingin">Dingin</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="tool-output" id="hydrationOutput">Target hidrasi akan muncul setelah dianalisis.</div>
+        <div class="water-vessel" aria-label="Visual progres hidrasi">
+          <div id="waterFill"></div>
+          <strong id="waterPercent">0%</strong>
+        </div>
+        <div class="camera-actions">
+          <button type="button" id="add250Btn">+250ml</button>
+          <button type="button" id="add500Btn">+500ml</button>
+          <button type="button" id="resetWaterBtn">Reset Air</button>
+        </div>
+        <button class="tool-btn" type="button" id="analyzeHydrationBtn">Analisis Hydration AI</button>
+      </article>
+    </section>
+
+    <section class="feature-grid">
+      <article class="card tool-card" id="fasting">
+        <span class="feature-icon">⏱️</span>
+        <h3>Fasting Mode</h3>
+        <p>Timer puasa intermittent dengan target 14 jam, 16 jam, atau durasi custom.</p>
+        <div class="form-grid">
+          <label>
+            Target Puasa
+            <select id="fastingTargetInput">
+              <option value="14">14 jam</option>
+              <option value="16" selected>16 jam</option>
+              <option value="18">18 jam</option>
+              <option value="20">20 jam</option>
+            </select>
+          </label>
+          <label>
+            Custom jam
+            <input type="number" id="customFastingInput" min="1" max="48" placeholder="Opsional">
+          </label>
+        </div>
+        <div class="fasting-timer" id="fastingTimer">00:00:00</div>
+        <div class="progress-bar"><div id="fastingProgress"></div></div>
+        <div class="camera-actions">
+          <button type="button" id="startFastingBtn">Mulai Puasa</button>
+          <button type="button" id="stopFastingBtn">Selesai</button>
+          <button type="button" id="analyzeFastingBtn">Analisis Fasting AI</button>
+        </div>
+      </article>
+
+      <article class="card tool-card" id="quests">
+        <span class="feature-icon">🏆</span>
+        <h3>Sistem Pencapaian</h3>
+        <p>Selesaikan quest sehat harian, kumpulkan XP, naik level, dan buka badge.</p>
+        <div class="xp-board">
+          <strong id="levelText">Level 1</strong>
+          <span id="xpText">0 XP</span>
+        </div>
+        <div class="quest-list">
+          <label><input type="checkbox" class="quest-check" data-xp="20"> Minum air cukup</label>
+          <label><input type="checkbox" class="quest-check" data-xp="20"> Konsumsi sayur</label>
+          <label><input type="checkbox" class="quest-check" data-xp="15"> Jalan ringan 10 menit</label>
+          <label><input type="checkbox" class="quest-check" data-xp="15"> Tidur/istirahat lebih sadar</label>
+        </div>
+        <div class="badge-shelf" id="badgeShelf">Badge akan muncul saat XP naik.</div>
+        <button class="tool-btn" type="button" id="analyzeQuestBtn">Analisis Quest AI</button>
+      </article>
+    </section>
+
+    <section class="card progress-panel" id="progress">
+      <div class="section-heading">
+        <p class="eyebrow">Grafik Progres & Log Aktivitas</p>
+        <h2>Riwayat Pindai, BMI, dan Kalori</h2>
+      </div>
+      <div class="chart-grid">
+        <div>
+          <h3>Grafik BMI</h3>
+          <canvas id="bmiChart" width="520" height="220"></canvas>
+        </div>
+        <div>
+          <h3>Kalori Harian</h3>
+          <canvas id="calorieChart" width="520" height="220"></canvas>
+        </div>
+      </div>
+      <div class="activity-log" id="activityLog">Belum ada log aktivitas.</div>
+    </section>
+
+    <section class="workspace">
+      <div class="card mood-card">
+        <div class="section-heading">
+          <p class="eyebrow">Mood Check-In</p>
+          <h2>Apa yang kamu rasakan hari ini?</h2>
+        </div>
+
+        <label class="sr-only" for="moodInput">Ceritakan mood hari ini</label>
+        <textarea id="moodInput" placeholder="Contoh: Hari ini aku capek banget, banyak tugas, kurang tidur, dan rasanya malas olahraga..."></textarea>
+
+        <div class="quick-moods" aria-label="Pilihan mood cepat">
+          <button type="button" data-mood="Senang">😄 Senang</button>
+          <button type="button" data-mood="Biasa aja">😐 Biasa aja</button>
+          <button type="button" data-mood="Capek">😫 Capek</button>
+          <button type="button" data-mood="Cemas">😟 Cemas</button>
+          <button type="button" data-mood="Kesal">😡 Kesal</button>
+          <button type="button" data-mood="Sedih">😔 Sedih</button>
+        </div>
+
+        <div class="actions">
+          <button class="primary-btn" id="analyzeBtn" type="button">Analisis Mood Saya</button>
+          <button class="secondary-btn" id="resetBtn" type="button">Reset</button>
+          <button class="secondary-btn" id="copyBtn" type="button">Salin Hasil</button>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="card api-card">
+          <div class="section-heading compact">
+            <p class="eyebrow">Demo Lokal</p>
+            <h2>Gemini API Key Demo</h2>
+          </div>
+
+          <p class="note">
+            Isi API key demo lokal di konstanta GEMINI_API_KEY pada file script.js.
+            Jangan publish API key asli ke GitHub. Untuk produksi, gunakan backend
+            atau environment variable agar API key tidak terlihat publik.
+          </p>
+        </div>
+
+        <div class="message-wrap" id="messageBox" aria-live="polite"></div>
+      </aside>
+    </section>
+
+    <section id="resultSection" class="result-section" aria-live="polite"></section>
+
+    <section id="historySection" class="history-section"></section>
+  </main>
+
+  <footer>
+    <strong>CalmLens AI by NutriLens AI — Smart Mood, Better Health.</strong>
+    <p>Fitur ini bersifat edukatif dan tidak menggantikan konsultasi medis atau psikologis profesional.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
